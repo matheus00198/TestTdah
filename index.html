@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teste de Perfil de Atenção e Foco — Descubra seu Perfil Agora</title>
+<meta name="description" content="Responda 7 perguntas e descubra se você tem indícios de TDAH. Resultado + Certificado Oficial. Grátis para fazer.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#05060f;--s1:#0b0d1e;--s2:#111428;--s3:#0d1124;
+  --accent:#6c63ff;--accent2:#ff6584;--accent3:#43e97b;
+  --gold:#ffd700;--gold2:#ffaa00;
+  --text:#eef0ff;--muted:#6b7199;
+  --border:rgba(108,99,255,0.16);
+  --glow:0 0 50px rgba(108,99,255,0.18);
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
+
+/* BG */
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 90% 60% at 15% 10%,rgba(108,99,255,.14) 0%,transparent 55%),radial-gradient(ellipse 70% 55% at 85% 90%,rgba(255,101,132,.10) 0%,transparent 55%),radial-gradient(ellipse 50% 40% at 50% 50%,rgba(67,233,123,.04) 0%,transparent 65%);pointer-events:none;z-index:0;}
+
+/* ANIMAÇÕES */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+@keyframes floatSlow{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+@keyframes pulseRing{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.4);opacity:.4;}}
+@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+@keyframes glowGold{0%,100%{box-shadow:0 0 22px rgba(255,215,0,.28);}50%{box-shadow:0 0 70px rgba(255,215,0,.7),0 0 120px rgba(255,170,0,.32);}}
+@keyframes shimmer{0%{background-position:-200% center;}100%{background-position:200% center;}}
+@keyframes marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+@keyframes countUp{from{opacity:0;transform:scale(.4);}to{opacity:1;transform:scale(1);}}
+@keyframes borderGlow{0%,100%{border-color:rgba(108,99,255,.2);}50%{border-color:rgba(108,99,255,.6);}}
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;background:rgba(5,6,15,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
+.nav-logo{display:flex;align-items:center;gap:10px;font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:1px;color:#fff;}
+.nav-logo span{font-size:22px;}
+.nav-badge{background:rgba(108,99,255,.15);border:1px solid rgba(108,99,255,.3);border-radius:100px;padding:5px 14px;font-size:11px;font-weight:600;color:#a89cff;letter-spacing:1px;text-transform:uppercase;}
+.nav-cta{background:linear-gradient(135deg,var(--accent),#ff6584);color:#fff;border:none;border-radius:10px;padding:9px 20px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block;}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(108,99,255,.4);}
+
+/* SEÇÕES */
+section{position:relative;z-index:1;}
+.container{max-width:780px;margin:0 auto;padding:0 20px;}
+.container-wide{max-width:1100px;margin:0 auto;padding:0 20px;}
+
+/* ====== HERO ====== */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 20px 60px;}
+
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(108,99,255,.12);border:1px solid rgba(108,99,255,.28);border-radius:100px;padding:7px 20px;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#a89cff;margin-bottom:28px;animation:fadeUp .6s ease both;}
+.hero-badge-dot{width:7px;height:7px;border-radius:50%;background:#6c63ff;animation:pulseRing 2s infinite;}
+
+.hero-icon{font-size:88px;display:block;margin-bottom:20px;animation:float 3.5s ease-in-out infinite;filter:drop-shadow(0 0 28px rgba(108,99,255,.7));animation-delay:.1s;}
+
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,10vw,82px);letter-spacing:1.5px;line-height:.95;background:linear-gradient(120deg,#fff 0%,#c4bfff 35%,#ff6584 75%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:18px;animation:fadeUp .6s ease .1s both;}
+
+.hero-sub{font-size:clamp(15px,2.5vw,19px);color:var(--muted);line-height:1.7;max-width:560px;margin:0 auto 36px;animation:fadeUp .6s ease .2s both;}
+.hero-sub strong{color:#fff;}
+
+/* Stats linha */
+.hero-stats{display:flex;align-items:center;justify-content:center;gap:0;background:var(--s1);border:1px solid var(--border);border-radius:18px;overflow:hidden;margin-bottom:40px;max-width:480px;width:100%;animation:fadeUp .6s ease .3s both;}
+.hs-item{flex:1;display:flex;flex-direction:column;align-items:center;padding:16px 10px;gap:3px;position:relative;}
+.hs-item+.hs-item::before{content:'';position:absolute;left:0;top:20%;bottom:20%;width:1px;background:var(--border);}
+.hs-icon{font-size:18px;}
+.hs-val{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;color:var(--accent);line-height:1;}
+.hs-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;}
+
+/* Botão hero */
+.btn-hero{display:inline-flex;flex-direction:column;align-items:center;background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 55%,#ff6b35 100%);color:#000;border:none;border-radius:18px;padding:22px 40px;font-family:'Outfit',sans-serif;font-size:20px;font-weight:800;cursor:pointer;transition:all .2s;box-shadow:0 10px 40px rgba(255,215,0,.38);animation:glowGold 3s ease-in-out infinite,fadeUp .6s ease .4s both;text-decoration:none;margin-bottom:16px;}
+.btn-hero:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(255,215,0,.55);}
+.btn-hero-sub{font-size:12px;font-weight:500;opacity:.7;margin-top:4px;}
+
+.hero-trust{display:flex;align-items:center;justify-content:center;gap:14px;font-size:12px;color:var(--muted);flex-wrap:wrap;animation:fadeUp .6s ease .5s both;}
+.ht-item{display:flex;align-items:center;gap:5px;}
+
+/* Scroll indicator */
+.scroll-indicator{margin-top:40px;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase;animation:fadeIn 1s ease 1s both;}
+.scroll-arrow{font-size:20px;animation:floatSlow 2s ease-in-out infinite;}
+
+/* ====== MARQUEE ====== */
+.marquee-section{padding:20px 0;background:linear-gradient(135deg,rgba(108,99,255,.08),rgba(255,101,132,.06));border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;}
+.marquee-track{display:flex;gap:0;animation:marquee 20s linear infinite;width:max-content;}
+.marquee-item{display:flex;align-items:center;gap:10px;padding:0 32px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap;border-right:1px solid var(--border);}
+.marquee-item span{font-size:16px;}
+
+/* ====== PROBLEMA ====== */
+.problem-section{padding:90px 0;}
+.section-tag{display:inline-flex;align-items:center;gap:7px;background:rgba(255,101,132,.1);border:1px solid rgba(255,101,132,.25);border-radius:100px;padding:5px 16px;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#ff8fa0;margin-bottom:20px;}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,6vw,50px);letter-spacing:1px;line-height:1.1;margin-bottom:16px;}
+.section-title span{background:linear-gradient(120deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.section-sub{font-size:16px;color:var(--muted);line-height:1.7;margin-bottom:40px;}
+
+.problem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
+.prob-item{background:var(--s1);border:1px solid var(--border);border-radius:18px;padding:22px;transition:all .25s;cursor:default;}
+.prob-item:hover{border-color:rgba(255,101,132,.35);transform:translateY(-3px);box-shadow:0 12px 40px rgba(255,101,132,.1);}
+.prob-icon{font-size:28px;margin-bottom:12px;display:block;}
+.prob-title{font-size:15px;font-weight:700;color:#fff;margin-bottom:6px;}
+.prob-desc{font-size:13px;color:var(--muted);line-height:1.55;}
+
+/* ====== COMO FUNCIONA ====== */
+.how-section{padding:90px 0;text-align:center;}
+.steps-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;margin-top:50px;position:relative;}
+.steps-list::before{content:'';position:absolute;top:36px;left:10%;right:10%;height:2px;background:linear-gradient(90deg,var(--accent),#ff6584);opacity:.25;z-index:0;}
+.step-item{display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:1;padding:0 16px;}
+.step-num{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#ff6584);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:28px;color:#fff;margin-bottom:16px;box-shadow:0 8px 28px rgba(108,99,255,.4);flex-shrink:0;}
+.step-title{font-size:15px;font-weight:700;color:#fff;margin-bottom:6px;}
+.step-desc{font-size:13px;color:var(--muted);line-height:1.55;}
+
+/* ====== O QUE VOCÊ RECEBE ====== */
+.receive-section{padding:90px 0;}
+.receive-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;}
+.recv-item{background:var(--s1);border:1px solid var(--border);border-radius:18px;padding:22px;display:flex;gap:16px;align-items:flex-start;transition:all .25s;}
+.recv-item:hover{border-color:rgba(108,99,255,.4);transform:translateY(-2px);box-shadow:0 10px 36px rgba(108,99,255,.1);}
+.recv-icon{font-size:28px;flex-shrink:0;margin-top:2px;}
+.recv-info strong{display:block;font-size:15px;font-weight:700;color:#fff;margin-bottom:5px;}
+.recv-info span{font-size:13px;color:var(--muted);line-height:1.55;}
+
+/* ====== PRÉVIA DO CERTIFICADO ====== */
+.cert-preview-section{padding:90px 0;text-align:center;}
+.cert-mockup{background:linear-gradient(135deg,#07092a 0%,#0e1540 100%);border:2px solid rgba(108,99,255,.3);border-radius:20px;padding:36px 32px;max-width:600px;margin:40px auto 0;position:relative;overflow:hidden;animation:borderGlow 3s ease-in-out infinite;}
+.cert-mockup::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 40% at 50% 0%,rgba(108,99,255,.18) 0%,transparent 70%);pointer-events:none;}
+.cm-corner{position:absolute;width:40px;height:40px;border-color:rgba(108,99,255,.45);border-style:solid;}
+.cm-corner.tl{top:10px;left:10px;border-width:2px 0 0 2px;}
+.cm-corner.tr{top:10px;right:10px;border-width:2px 2px 0 0;}
+.cm-corner.bl{bottom:10px;left:10px;border-width:0 0 2px 2px;}
+.cm-corner.br{bottom:10px;right:10px;border-width:0 2px 2px 0;}
+.cm-logo{font-size:40px;margin-bottom:8px;filter:drop-shadow(0 0 12px rgba(108,99,255,.6));}
+.cm-brand{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#a89cff;margin-bottom:16px;}
+.cm-title{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2px;color:#fff;margin-bottom:4px;}
+.cm-sub{font-size:11px;color:var(--muted);margin-bottom:20px;}
+.cm-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(108,99,255,.4),transparent);margin:16px 0;}
+.cm-certify{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;}
+.cm-name{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;background:linear-gradient(120deg,#fff,#c4bfff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px;}
+.cm-done{font-size:11px;color:var(--muted);margin-bottom:14px;}
+.cm-badge{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:8px 20px;font-weight:700;font-size:13px;background:rgba(52,211,153,.1);color:#43e97b;border:1px solid rgba(52,211,153,.3);margin-bottom:14px;}
+.cm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px;}
+.cm-gi{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:8px 10px;}
+.cm-gi-lbl{font-size:8px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:3px;}
+.cm-gi-val{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:.5px;color:#fff;}
+.cm-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;}
+.cm-date{font-size:9px;color:var(--muted);}
+.cm-seal{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#ff6584);display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 0 18px rgba(108,99,255,.4);}
+.cm-sig{font-size:9px;color:var(--muted);text-align:right;}
+
+/* ====== DEPOIMENTOS ====== */
+.depo-section{padding:90px 0;}
+.depo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:40px;}
+.depo-card{background:var(--s1);border:1px solid var(--border);border-radius:18px;padding:24px;transition:all .25s;}
+.depo-card:hover{border-color:rgba(108,99,255,.35);transform:translateY(-3px);}
+.dc-stars{color:var(--gold);font-size:14px;letter-spacing:2px;margin-bottom:12px;}
+.dc-txt{font-size:14px;color:#c5c8e8;line-height:1.65;font-style:italic;margin-bottom:14px;}
+.dc-person{display:flex;align-items:center;gap:10px;}
+.dc-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#ff6584);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.dc-name{font-size:13px;font-weight:700;color:#fff;}
+.dc-info{font-size:11px;color:var(--muted);}
+
+/* ====== FAQ ====== */
+.faq-section{padding:90px 0;}
+.faq-list{margin-top:40px;display:flex;flex-direction:column;gap:10px;}
+.faq-item{background:var(--s1);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all .2s;}
+.faq-item.open{border-color:rgba(108,99,255,.35);}
+.faq-q{padding:20px 24px;font-size:15px;font-weight:700;color:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;}
+.faq-icon{font-size:18px;transition:transform .25s;flex-shrink:0;}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .2s;}
+.faq-item.open .faq-a{max-height:200px;}
+.faq-a-inner{padding:0 24px 20px;font-size:14px;color:var(--muted);line-height:1.7;}
+
+/* ====== CTA FINAL ====== */
+.cta-final{padding:100px 20px;text-align:center;}
+.cta-final-card{background:linear-gradient(135deg,rgba(108,99,255,.1) 0%,rgba(255,101,132,.07) 100%);border:1px solid rgba(108,99,255,.25);border-radius:28px;padding:60px 40px;max-width:700px;margin:0 auto;position:relative;overflow:hidden;animation:borderGlow 3s ease-in-out infinite;}
+.cta-final-card::before{content:'';position:absolute;top:-1px;left:5%;right:5%;height:2px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),var(--accent),transparent);}
+.cta-icon-big{font-size:72px;display:block;margin-bottom:20px;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 0 24px rgba(255,215,0,.5));}
+.cta-final-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(32px,7vw,56px);letter-spacing:1px;line-height:1.05;background:linear-gradient(120deg,#fff,var(--gold),#ff6584);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:14px;}
+.cta-final-sub{font-size:16px;color:var(--muted);line-height:1.7;max-width:480px;margin:0 auto 32px;}
+.btn-cta-final{display:inline-flex;flex-direction:column;align-items:center;background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 55%,#ff6b35 100%);color:#000;border:none;border-radius:18px;padding:22px 44px;font-family:'Outfit',sans-serif;font-size:20px;font-weight:800;cursor:pointer;transition:all .2s;box-shadow:0 10px 40px rgba(255,215,0,.38);animation:glowGold 3s ease-in-out infinite;text-decoration:none;margin-bottom:18px;}
+.btn-cta-final:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(255,215,0,.55);}
+.btn-cta-final-sub{font-size:12px;font-weight:500;opacity:.7;margin-top:4px;}
+.cta-final-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;font-size:12px;color:var(--muted);}
+.ct-item{display:flex;align-items:center;gap:6px;}
+
+/* ====== FOOTER ====== */
+footer{border-top:1px solid var(--border);padding:32px 20px;text-align:center;}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:1px;color:#fff;margin-bottom:8px;}
+.footer-disc{font-size:11px;color:var(--muted);line-height:1.7;max-width:540px;margin:0 auto;}
+
+/* RESPONSIVO */
+@media(max-width:640px){
+  .navbar{padding:12px 16px;}
+  .nav-badge,.nav-cta{display:none;}
+  .hero{padding:80px 16px 50px;}
+  .hero-stats{max-width:100%;}
+  .receive-grid{grid-template-columns:1fr;}
+  .cm-grid{grid-template-columns:repeat(2,1fr);}
+  .steps-list::before{display:none;}
+  .steps-list{gap:24px;}
+  .cta-final-card{padding:40px 20px;}
+  .container,.container-wide{padding:0 14px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-logo"><span>🧠</span> TDAH Test</div>
+  <div class="nav-badge">Teste Grátis</div>
+  <a href="teste.html" class="nav-cta">Fazer o Teste →</a>
+</nav>
+
+<!-- ====== HERO ====== -->
+<section class="hero">
+  <div class="hero-badge"><div class="hero-badge-dot"></div> Avaliação Comportamental Gratuita</div>
+  <span class="hero-icon">🧠</span>
+  <h1 class="hero-title">Você tem<br>indícios de<br>TDAH?</h1>
+  <p class="hero-sub">Responda <strong>7 perguntas</strong> e descubra em menos de 3 minutos como é o seu perfil de atenção, foco e organização. O resultado vai <strong>explicar muita coisa da sua vida.</strong></p>
+
+  <div class="hero-stats">
+    <div class="hs-item"><span class="hs-icon">⚡</span><span class="hs-val">~3</span><span class="hs-lbl">Minutos</span></div>
+    <div class="hs-item"><span class="hs-icon">🎯</span><span class="hs-val">7</span><span class="hs-lbl">Perguntas</span></div>
+    <div class="hs-item"><span class="hs-icon">👥</span><span class="hs-val">3.4K</span><span class="hs-lbl">Realizados</span></div>
+    <div class="hs-item"><span class="hs-icon">🏅</span><span class="hs-val">100%</span><span class="hs-lbl">Gratuito</span></div>
+  </div>
+
+  <a href="teste.html" class="btn-hero">
+    🚀 FAZER O TESTE AGORA — É GRÁTIS
+    <span class="btn-hero-sub">Certificado Oficial por apenas R$ 5,47</span>
+  </a>
+
+  <div class="hero-trust">
+    <div class="ht-item">🔒 100% Privado</div>
+    <div class="ht-item">✅ Resultado Imediato</div>
+    <div class="ht-item">🎓 Certificado Incluso</div>
+    <div class="ht-item">⚠️ Não substitui diagnóstico médico</div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-arrow">↓</div>
+    Saiba mais
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item"><span>🎯</span> Foco em Tarefas</div>
+    <div class="marquee-item"><span>📋</span> Organização e Prazos</div>
+    <div class="marquee-item"><span>🧠</span> Concentração Mental</div>
+    <div class="marquee-item"><span>⏰</span> Procrastinação</div>
+    <div class="marquee-item"><span>⚡</span> Impulsividade</div>
+    <div class="marquee-item"><span>🔥</span> Hiperfoco</div>
+    <div class="marquee-item"><span>🌀</span> Inquietação</div>
+    <div class="marquee-item"><span>🎯</span> Foco em Tarefas</div>
+    <div class="marquee-item"><span>📋</span> Organização e Prazos</div>
+    <div class="marquee-item"><span>🧠</span> Concentração Mental</div>
+    <div class="marquee-item"><span>⏰</span> Procrastinação</div>
+    <div class="marquee-item"><span>⚡</span> Impulsividade</div>
+    <div class="marquee-item"><span>🔥</span> Hiperfoco</div>
+    <div class="marquee-item"><span>🌀</span> Inquietação</div>
+  </div>
+</div>
+
+<!-- ====== PROBLEMA ====== -->
+<section class="problem-section">
+  <div class="container" style="text-align:center;">
+    <div class="section-tag">😔 Você se identifica?</div>
+    <h2 class="section-title">Esses comportamentos<br><span>fazem parte da sua vida?</span></h2>
+    <p class="section-sub">Milhões de pessoas vivem com sintomas de TDAH sem saber. Descubra se esses padrões têm uma explicação.</p>
+
+    <div class="problem-grid">
+      <div class="prob-item">
+        <span class="prob-icon">😵‍💫</span>
+        <div class="prob-title">Dificuldade de manter o foco</div>
+        <p class="prob-desc">Começa uma tarefa importante mas a mente vai para outros lugares sem perceber.</p>
+      </div>
+      <div class="prob-item">
+        <span class="prob-icon">📅</span>
+        <div class="prob-title">Esquecer compromissos</div>
+        <p class="prob-desc">Prazos e reuniões importantes escapam da memória mesmo com esforço.</p>
+      </div>
+      <div class="prob-item">
+        <span class="prob-icon">⏳</span>
+        <div class="prob-title">Procrastinação constante</div>
+        <p class="prob-desc">Adia tarefas até o último momento, mesmo sabendo das consequências.</p>
+      </div>
+      <div class="prob-item">
+        <span class="prob-icon">💬</span>
+        <div class="prob-title">Impulsividade nas conversas</div>
+        <p class="prob-desc">Interrompe pessoas ou fala antes de pensar, causando mal-entendidos.</p>
+      </div>
+      <div class="prob-item">
+        <span class="prob-icon">🌀</span>
+        <div class="prob-title">Inquietação interna</div>
+        <p class="prob-desc">Sensação de que a mente não para, mesmo em momentos de descanso.</p>
+      </div>
+      <div class="prob-item">
+        <span class="prob-icon">🔥</span>
+        <div class="prob-title">Hiperfoco em coisas que gosta</div>
+        <p class="prob-desc">Perde a noção do tempo quando algo chama a atenção e ignora o restante.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== COMO FUNCIONA ====== -->
+<section class="how-section" style="background:var(--s3);">
+  <div class="container">
+    <div class="section-tag" style="background:rgba(108,99,255,.1);border-color:rgba(108,99,255,.25);color:#a89cff;">🔄 Como funciona</div>
+    <h2 class="section-title">Simples, rápido<br><span>e revelador</span></h2>
+
+    <div class="steps-list">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-title">Faça o teste</div>
+        <p class="step-desc">7 perguntas, uma por vez. Responda com honestidade. Leva menos de 3 minutos.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-title">Veja o resultado</div>
+        <p class="step-desc">Sua pontuação é calculada e o resultado aparece — mas fica protegido.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-title">Desbloqueie</div>
+        <p class="step-desc">Por apenas R$ 5,47 você libera o relatório completo e o certificado.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-title">Baixe o PDF</div>
+        <p class="step-desc">Certificado personalizado de 2 páginas. Baixe, imprima e compartilhe.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== O QUE VOCÊ RECEBE ====== -->
+<section class="receive-section">
+  <div class="container">
+    <div class="section-tag" style="background:rgba(255,215,0,.08);border-color:rgba(255,215,0,.2);color:#ffd700;">🎁 O que você recebe</div>
+    <h2 class="section-title">Tudo isso por<br><span>R$ 5,47</span></h2>
+    <p class="section-sub">Um valor irrisório pelo que você vai descobrir sobre si mesmo.</p>
+
+    <div class="receive-grid">
+      <div class="recv-item">
+        <span class="recv-icon">📊</span>
+        <div class="recv-info">
+          <strong>Pontuação detalhada por categoria</strong>
+          <span>Veja como você se saiu em cada uma das 7 dimensões avaliadas, com gráfico visual de barras.</span>
+        </div>
+      </div>
+      <div class="recv-item">
+        <span class="recv-icon">⏱️</span>
+        <div class="recv-info">
+          <strong>Tempo de resposta por pergunta</strong>
+          <span>Seu tempo de reflexão em cada questão é registrado e incluído na análise do seu perfil.</span>
+        </div>
+      </div>
+      <div class="recv-item">
+        <span class="recv-icon">🔍</span>
+        <div class="recv-info">
+          <strong>Análise do padrão comportamental</strong>
+          <span>Descubra o padrão específico do seu perfil e o que ele indica sobre seu funcionamento mental.</span>
+        </div>
+      </div>
+      <div class="recv-item">
+        <span class="recv-icon">💡</span>
+        <div class="recv-info">
+          <strong>Dicas e plano de melhoria personalizado</strong>
+          <span>Orientações específicas para as áreas onde seu índice foi mais elevado. Recomendações práticas.</span>
+        </div>
+      </div>
+      <div class="recv-item">
+        <span class="recv-icon">🏅</span>
+        <div class="recv-info">
+          <strong>Certificado PDF em 2 páginas (paisagem)</strong>
+          <span>Documento visual premium com nome completo, resultado, data e ID único. Pronto para baixar.</span>
+        </div>
+      </div>
+      <div class="recv-item">
+        <span class="recv-icon">📱</span>
+        <div class="recv-info">
+          <strong>Compartilhamento social</strong>
+          <span>Seu certificado fica pronto para compartilhar nos Stories, WhatsApp e com quem você quiser.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PRÉVIA CERTIFICADO ====== -->
+<section class="cert-preview-section" style="background:var(--s3);">
+  <div class="container">
+    <div class="section-tag" style="background:rgba(67,233,123,.08);border-color:rgba(67,233,123,.2);color:#43e97b;">🏅 Prévia do Certificado</div>
+    <h2 class="section-title">Assim é o seu<br><span>certificado oficial</span></h2>
+    <p class="section-sub" style="margin-bottom:0;">Documento premium gerado com seus dados reais, personalizado para você.</p>
+
+    <div class="cert-mockup">
+      <div class="cm-corner tl"></div><div class="cm-corner tr"></div>
+      <div class="cm-corner bl"></div><div class="cm-corner br"></div>
+      <div class="cm-logo">🧠</div>
+      <div class="cm-brand">Teste de Perfil de Atenção e Foco</div>
+      <div class="cm-title">CERTIFICADO DE CONCLUSÃO</div>
+      <div class="cm-sub">Avaliação Comportamental · Triagem de Atenção e Foco</div>
+      <div class="cm-divider"></div>
+      <div class="cm-certify">Certificamos que</div>
+      <div class="cm-name">SEU NOME AQUI</div>
+      <div class="cm-done">concluiu o questionário completo e obteve a classificação:</div>
+      <div class="cm-badge">✅ Atenção Estável</div>
+      <div class="cm-grid">
+        <div class="cm-gi"><div class="cm-gi-lbl">Pontuação</div><div class="cm-gi-val">12 / 35</div></div>
+        <div class="cm-gi"><div class="cm-gi-lbl">Classificação</div><div class="cm-gi-val" style="color:#43e97b;">Estável</div></div>
+        <div class="cm-gi"><div class="cm-gi-lbl">Perguntas</div><div class="cm-gi-val">7 de 7</div></div>
+        <div class="cm-gi"><div class="cm-gi-lbl">Percentil</div><div class="cm-gi-val">18%</div></div>
+      </div>
+      <div class="cm-divider"></div>
+      <div class="cm-foot">
+        <div class="cm-date">Data: 26 de março de 2026</div>
+        <div class="cm-seal">🏅</div>
+        <div class="cm-sig">Teste de Perfil<br>de Atenção e Foco</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== DEPOIMENTOS ====== -->
+<section class="depo-section">
+  <div class="container">
+    <div class="section-tag" style="background:rgba(108,99,255,.1);border-color:rgba(108,99,255,.25);color:#a89cff;">💬 O que dizem</div>
+    <h2 class="section-title">Quem já fez<br><span>recomenda</span></h2>
+
+    <div class="depo-grid">
+      <div class="depo-card">
+        <div class="dc-stars">★★★★★</div>
+        <p class="dc-txt">"Fiz o teste achando que seria algo básico. Me impressionei com o nível de detalhe do relatório. Por R$ 5,47 é um absurdo o valor entregue."</p>
+        <div class="dc-person"><div class="dc-avatar">👨</div><div><div class="dc-name">Lucas M.</div><div class="dc-info">34 anos · São Paulo</div></div></div>
+      </div>
+      <div class="depo-card">
+        <div class="dc-stars">★★★★★</div>
+        <p class="dc-txt">"Nunca entendi por que não conseguia me organizar. O certificado explicou tudo de um jeito que finalmente fez sentido na minha vida."</p>
+        <div class="dc-person"><div class="dc-avatar">👩</div><div><div class="dc-name">Camila R.</div><div class="dc-info">27 anos · Belo Horizonte</div></div></div>
+      </div>
+      <div class="depo-card">
+        <div class="dc-stars">★★★★★</div>
+        <p class="dc-txt">"Compartilhei no Stories e mais de 30 amigos foram fazer! Todo mundo ficou chocado com o resultado. Super recomendo."</p>
+        <div class="dc-person"><div class="dc-avatar">👩</div><div><div class="dc-name">Fernanda S.</div><div class="dc-info">22 anos · Rio de Janeiro</div></div></div>
+      </div>
+      <div class="depo-card">
+        <div class="dc-stars">★★★★★</div>
+        <p class="dc-txt">"As dicas personalizadas do relatório foram incríveis. Já estou aplicando na minha rotina e sentindo diferença. Valeu muito cada centavo."</p>
+        <div class="dc-person"><div class="dc-avatar">👨</div><div><div class="dc-name">Rafael T.</div><div class="dc-info">29 anos · Curitiba</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FAQ ====== -->
+<section class="faq-section" style="background:var(--s3);">
+  <div class="container">
+    <div class="section-tag" style="background:rgba(255,101,132,.1);border-color:rgba(255,101,132,.25);color:#ff8fa0;">❓ Dúvidas frequentes</div>
+    <h2 class="section-title">Perguntas<br><span>e respostas</span></h2>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          O teste é realmente gratuito?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">Sim! O teste completo com as 7 perguntas é 100% gratuito. O pagamento de R$ 5,47 é apenas para emitir o Certificado Oficial com seu relatório detalhado.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Esse teste pode me diagnosticar com TDAH?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">Não. Este questionário tem caráter exclusivamente informativo e educacional. Ele identifica comportamentos compatíveis com TDAH, mas não substitui uma avaliação médica, psicológica ou neuropsicológica profissional.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Como recebo o certificado após o pagamento?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">Após confirmar o pagamento na Kiwify, você é redirecionado automaticamente para uma página onde preenche seus dados (nome completo, data de nascimento e gênero) e gera o certificado PDF na hora.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          O certificado realmente tem valor?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">O certificado é um documento de participação e resultado comportamental. Ele tem valor informativo e de autoconhecimento. Contém análise detalhada, gráfico de desempenho, dicas personalizadas e identificação única.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Meus dados ficam seguros?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">Sim. Suas respostas ficam armazenadas apenas no seu dispositivo (localStorage do navegador) e não são enviadas para nenhum servidor. O pagamento é processado diretamente pela Kiwify, plataforma segura e confiável.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Posso fazer o teste mais de uma vez?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">Sim! Você pode refazer o teste quantas vezes quiser gratuitamente. O certificado é emitido com base nas respostas mais recentes.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CTA FINAL ====== -->
+<section class="cta-final">
+  <div class="cta-final-card">
+    <span class="cta-icon-big">🧠</span>
+    <div class="cta-final-title">Não deixa<br>essa passar!</div>
+    <p class="cta-final-sub">Em menos de 3 minutos você descobre algo sobre si mesmo que pode mudar muita coisa. E o certificado custa menos que um café.</p>
+
+    <a href="teste.html" class="btn-cta-final">
+      🚀 COMEÇAR O TESTE AGORA — GRÁTIS
+      <span class="btn-cta-final-sub">Certificado Oficial por apenas R$ 5,47 · Entrega imediata</span>
+    </a>
+
+    <div class="cta-final-trust">
+      <div class="ct-item">🔒 100% Privado</div>
+      <div class="ct-item">⚡ Resultado em 3 minutos</div>
+      <div class="ct-item">🎓 Certificado PDF em 2 páginas</div>
+      <div class="ct-item">⭐ +3.400 certificados emitidos</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">🧠 Teste de Perfil de Atenção e Foco</div>
+  <p class="footer-disc">
+    Este questionário tem caráter exclusivamente informativo e educacional. Não constitui diagnóstico médico, psicológico ou neuropsicológico. Apenas profissionais de saúde qualificados podem diagnosticar o TDAH. Se você identificar muitos indícios, procure um especialista.
+  </p>
+</footer>
+
+<script>
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// Animação de entrada ao rolar
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.prob-item, .step-item, .recv-item, .depo-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(24px)';
+  el.style.transition = 'opacity .5s ease, transform .5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>

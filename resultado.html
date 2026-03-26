@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seu Resultado — Perfil de Atenção e Foco</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#05060f;--s1:#0b0d1e;--s2:#111428;
+  --accent:#6c63ff;--accent2:#ff6584;
+  --gold:#ffd700;--gold2:#ffaa00;
+  --text:#eef0ff;--muted:#6b7199;
+  --border:rgba(108,99,255,0.18);
+  --glow:0 0 50px rgba(108,99,255,0.18);
+}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 55% at 10% 5%,rgba(108,99,255,.12) 0%,transparent 55%),radial-gradient(ellipse 60% 50% at 90% 95%,rgba(255,101,132,.09) 0%,transparent 55%);pointer-events:none;z-index:0;}
+.wrap{position:relative;z-index:1;max-width:660px;margin:0 auto;padding:44px 18px 70px;display:flex;flex-direction:column;align-items:center;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+@keyframes pulseRing{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.35);opacity:.4;}}
+@keyframes glowGold{0%,100%{box-shadow:0 0 22px rgba(255,215,0,.25);}50%{box-shadow:0 0 64px rgba(255,215,0,.65),0 0 110px rgba(255,170,0,.28);}}
+@keyframes scanline{0%{top:-80px;}100%{top:110%;}}
+
+.a1{animation:fadeUp .55s ease both;}
+.a2{animation:fadeUp .55s ease .08s both;}
+.a3{animation:fadeUp .55s ease .16s both;}
+.a4{animation:fadeUp .55s ease .24s both;}
+.a5{animation:fadeUp .55s ease .32s both;}
+.a6{animation:fadeUp .55s ease .40s both;}
+.a7{animation:fadeUp .55s ease .48s both;}
+
+/* TOPO */
+.top-section{text-align:center;margin-bottom:28px;width:100%;}
+.emoji-big{font-size:74px;display:block;margin-bottom:14px;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 0 22px rgba(255,215,0,.5));}
+.name-line{font-size:14px;color:var(--muted);margin-bottom:8px;}
+.name-line span{color:#a89cff;font-weight:700;}
+.result-headline{font-family:'Bebas Neue',sans-serif;font-size:clamp(30px,8vw,56px);letter-spacing:1px;line-height:1.05;background:linear-gradient(120deg,#fff 20%,var(--gold) 60%,#ff6584 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px;}
+.result-sub{font-size:14px;color:var(--muted);line-height:1.65;}
+
+/* CAIXA BLOQUEADA */
+.locked-box{width:100%;background:var(--s1);border:1px solid var(--border);border-radius:22px;padding:28px;position:relative;overflow:hidden;margin-bottom:18px;box-shadow:var(--glow);}
+.blur-layer{filter:blur(8px);user-select:none;pointer-events:none;opacity:.55;}
+.fake-score-row{display:flex;align-items:center;gap:18px;margin-bottom:20px;}
+.fake-circle{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#ff6584);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;}
+.fake-n{font-family:'Bebas Neue',sans-serif;font-size:28px;line-height:1;color:#fff;}
+.fake-mx{font-size:10px;color:rgba(255,255,255,.7);}
+.fake-lines{flex:1;}
+.fake-line{height:11px;border-radius:99px;background:rgba(255,255,255,.13);margin-bottom:9px;}
+.fake-bar-bg{height:7px;background:var(--s2);border-radius:99px;overflow:hidden;margin-top:10px;}
+.fake-bar-fill{width:68%;height:100%;background:linear-gradient(90deg,var(--accent),#ff6584);border-radius:99px;}
+.fake-cats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px;}
+.fake-cat{background:var(--s2);border-radius:11px;height:54px;}
+.scanline{position:absolute;left:0;right:0;height:80px;background:linear-gradient(to bottom,transparent,rgba(108,99,255,.07),transparent);animation:scanline 3s linear infinite;pointer-events:none;}
+.lock-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(5,6,15,0) 0%,rgba(5,6,15,.55) 28%,rgba(5,6,15,.97) 100%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:24px 20px;gap:5px;}
+.lock-icon-wrap{width:54px;height:54px;border-radius:50%;background:rgba(108,99,255,.14);border:1.5px solid rgba(108,99,255,.3);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:5px;animation:pulseRing 2.5s infinite;}
+.lock-title{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:1px;color:#a89cff;}
+.lock-sub{font-size:12px;color:var(--muted);text-align:center;line-height:1.55;}
+
+/* PERSUASÃO */
+.persuasion-box{width:100%;background:linear-gradient(135deg,rgba(255,215,0,.07) 0%,rgba(255,101,132,.05) 100%);border:1px solid rgba(255,215,0,.24);border-radius:22px;padding:30px 26px;margin-bottom:16px;position:relative;overflow:hidden;animation:glowGold 3.5s ease-in-out infinite;}
+.persuasion-box::before{content:'';position:absolute;top:-1px;left:8%;right:8%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold2),var(--gold),transparent);}
+.p-emoji{font-size:38px;display:block;margin-bottom:12px;}
+.p-headline{font-family:'Bebas Neue',sans-serif;font-size:clamp(22px,5.5vw,36px);letter-spacing:.5px;line-height:1.2;color:#fff;margin-bottom:16px;}
+.p-headline span{background:linear-gradient(120deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.p-body{font-size:15px;color:#c5c8e8;line-height:1.82;margin-bottom:18px;}
+.p-body strong{color:#fff;font-weight:700;}
+.highlight-quote{background:rgba(255,215,0,.07);border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:14px 18px;font-size:14px;color:#e8d48a;line-height:1.65;margin-bottom:18px;font-style:italic;}
+.urgency-strip{display:flex;align-items:flex-start;gap:10px;background:rgba(255,101,132,.08);border:1px solid rgba(255,101,132,.22);border-radius:13px;padding:14px 16px;margin-bottom:24px;}
+.u-dot{width:9px;height:9px;border-radius:50%;background:#ff6584;flex-shrink:0;margin-top:5px;animation:pulseRing 1.2s infinite;}
+.u-txt{font-size:13.5px;color:#ff8fa0;font-weight:600;line-height:1.55;}
+.u-txt span{color:#fff;font-weight:800;}
+
+/* BOTÃO CTA */
+.btn-cta{width:100%;background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 55%,#ff6b35 100%);color:#000;border:none;border-radius:16px;padding:20px 24px;font-family:'Outfit',sans-serif;font-size:18px;font-weight:800;cursor:pointer;transition:all .2s;box-shadow:0 8px 36px rgba(255,215,0,.35);text-align:center;line-height:1.3;display:block;}
+.btn-cta:hover{transform:translateY(-3px);box-shadow:0 18px 56px rgba(255,215,0,.52);}
+.btn-cta .cta-sub{display:block;font-size:12px;font-weight:500;opacity:.72;margin-top:4px;}
+.social-proof{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:13px;font-size:12px;color:var(--muted);}
+.stars{color:var(--gold);letter-spacing:1px;font-size:14px;}
+
+/* VALOR */
+.val-box{width:100%;background:var(--s1);border:1px solid var(--border);border-radius:20px;padding:26px;margin-bottom:16px;box-shadow:var(--glow);}
+.val-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:18px;}
+.val-item{display:flex;align-items:flex-start;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.04);}
+.val-item:last-child{border-bottom:none;padding-bottom:0;}
+.vi{font-size:20px;flex-shrink:0;margin-top:1px;}
+.vt strong{display:block;font-size:14px;font-weight:700;color:#fff;margin-bottom:3px;}
+.vt span{font-size:12.5px;color:var(--muted);line-height:1.55;}
+
+/* DEPOIMENTOS */
+.depo-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-bottom:16px;}
+.depo{background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:16px;}
+.depo-stars{color:var(--gold);font-size:12px;margin-bottom:6px;}
+.depo-txt{font-size:12.5px;color:#c5c8e8;line-height:1.55;margin-bottom:8px;font-style:italic;}
+.depo-name{font-size:11px;color:var(--muted);font-weight:600;}
+
+/* GARANTIA */
+.garantia-box{width:100%;display:flex;align-items:center;gap:16px;background:rgba(67,233,123,.06);border:1px solid rgba(67,233,123,.18);border-radius:16px;padding:18px 20px;margin-bottom:20px;}
+.g-icon{font-size:36px;flex-shrink:0;}
+.g-txt strong{display:block;font-size:14px;font-weight:700;color:#43e97b;margin-bottom:4px;}
+.g-txt span{font-size:12.5px;color:var(--muted);line-height:1.55;}
+
+.btn-cta2{width:100%;background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 55%,#ff6b35 100%);color:#000;border:none;border-radius:16px;padding:20px 24px;font-family:'Outfit',sans-serif;font-size:17px;font-weight:800;cursor:pointer;transition:all .2s;box-shadow:0 8px 36px rgba(255,215,0,.32);text-align:center;line-height:1.3;margin-bottom:14px;display:block;}
+.btn-cta2:hover{transform:translateY(-3px);box-shadow:0 18px 56px rgba(255,215,0,.5);}
+.btn-cta2 .cta-sub{display:block;font-size:12px;font-weight:500;opacity:.72;margin-top:4px;}
+.disc{font-size:11px;color:var(--muted);text-align:center;line-height:1.7;max-width:440px;}
+
+/* SEM DADOS */
+.no-data{text-align:center;padding:60px 20px;}
+.no-data-icon{font-size:60px;margin-bottom:16px;display:block;}
+.no-data h2{font-family:'Bebas Neue',sans-serif;font-size:28px;margin-bottom:10px;color:#fff;}
+.no-data p{font-size:14px;color:var(--muted);line-height:1.65;margin-bottom:24px;}
+.btn-ir-teste{display:inline-block;background:linear-gradient(135deg,var(--accent),#7c3aed);color:#fff;border:none;border-radius:13px;padding:14px 28px;font-family:'Outfit',sans-serif;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;transition:all .2s;box-shadow:0 6px 24px rgba(108,99,255,.35);}
+.btn-ir-teste:hover{transform:translateY(-2px);}
+
+@media(max-width:480px){
+  .depo-row{grid-template-columns:1fr;}
+  .fake-cats{grid-template-columns:1fr;}
+  .val-box,.persuasion-box,.locked-box{padding:22px 16px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap"></div>
+
+<script>
+// ================================================================
+// CONFIGURAÇÃO — altere conforme necessário
+// ================================================================
+const KIWIFY_URL = "https://pay.kiwify.com.br/AlEz94X";
+const URL_CERT   = "https://matheus00198.github.io/TestTdah/certificado.html";
+// ================================================================
+
+const raw = localStorage.getItem('tdah_quiz');
+
+if (!raw) {
+  document.getElementById('wrap').innerHTML = `
+    <div class="no-data">
+      <span class="no-data-icon">😕</span>
+      <h2>Você ainda não fez o teste!</h2>
+      <p>Para ver seu resultado, primeiro complete o Teste de Perfil de Atenção e Foco. Leva menos de 3 minutos!</p>
+      <a href="teste.html" class="btn-ir-teste">🚀 Fazer o Teste Agora</a>
+    </div>`;
+} else {
+  const d = JSON.parse(raw);
+  render(d);
+}
+
+function render(d) {
+  const apelido      = d.apelido || "Você";
+  const score        = d.score   || 0;
+  const primeiroNome = apelido.split(' ')[0];
+
+  document.getElementById('wrap').innerHTML = `
+
+    <div class="top-section a1">
+      <span class="emoji-big">🤯</span>
+      <div class="name-line">Resultado de <span>${apelido}</span></div>
+      <div class="result-headline">Nossa...<br>Que resultado!</div>
+      <p class="result-sub">Analisei suas respostas — e tem algo muito importante aqui.</p>
+    </div>
+
+    <div class="locked-box a2">
+      <div class="blur-layer">
+        <div class="fake-score-row">
+          <div class="fake-circle">
+            <span class="fake-n">${score}</span>
+            <span class="fake-mx">/35 pts</span>
+          </div>
+          <div class="fake-lines">
+            <div class="fake-line" style="width:80%;margin-bottom:9px;"></div>
+            <div class="fake-line" style="width:58%;margin-bottom:9px;"></div>
+            <div class="fake-line" style="width:92%;"></div>
+          </div>
+        </div>
+        <div class="fake-bar-bg"><div class="fake-bar-fill"></div></div>
+        <div class="fake-cats">
+          <div class="fake-cat"></div><div class="fake-cat"></div>
+          <div class="fake-cat"></div><div class="fake-cat"></div>
+        </div>
+      </div>
+      <div class="scanline"></div>
+      <div class="lock-overlay">
+        <div class="lock-icon-wrap">🔐</div>
+        <div class="lock-title">Resultado Bloqueado</div>
+        <p class="lock-sub">Emita seu certificado para desbloquear<br>seu perfil completo e detalhado.</p>
+      </div>
+    </div>
+
+    <div class="persuasion-box a3">
+      <span class="p-emoji">😮</span>
+      <div class="p-headline">
+        Nossa, ${primeiroNome}...<br>
+        eu me <span>surpreendi com seu resultado.</span>
+      </div>
+      <p class="p-body">
+        Analisei cada uma das suas 7 respostas e, olha —
+        <strong>percebi um padrão muito específico no seu perfil</strong> que a maioria das pessoas nunca descobre.
+        Esse padrão explica coisas que provavelmente acontecem na sua vida há muito tempo
+        e que você nunca entendeu direito o porquê.
+      </p>
+      <div class="highlight-quote">
+        "Quem toma conhecimento desse tipo de resultado consegue entender a si mesmo de um jeito que muda relacionamentos, trabalho, produtividade — e até a forma de lidar com as próprias emoções."
+      </div>
+      <p class="p-body">
+        Por isso criei o <strong>Certificado Oficial com seu Relatório Completo</strong> —
+        onde você vai ver exatamente o que cada resposta revelou,
+        seu perfil detalhado por categoria, dicas personalizadas e muito mais.
+        <strong>É muito mais profundo do que parece.</strong>
+      </p>
+      <div class="urgency-strip">
+        <div class="u-dot"></div>
+        <div class="u-txt">
+          ⚠️ Olha o preço: <span>R$ 5,47.</span>
+          Literalmente menos que um café. Não paga nem o enunciado praticamente —
+          mas o valor do que você vai descobrir sobre si mesmo?
+          <span>Não tem preço. Não deixa passar não.</span>
+        </div>
+      </div>
+      <button class="btn-cta" onclick="pagar()">
+        🎓 QUERO VER MEU RESULTADO COMPLETO
+        <span class="cta-sub">Emitir Certificado Oficial · <s style="opacity:.6;">R$ 29,90</s> → apenas <strong>R$ 5,47</strong></span>
+      </button>
+      <div class="social-proof">
+        <span class="stars">★★★★★</span>
+        <span>+3.400 pessoas já emitiram o certificado</span>
+      </div>
+    </div>
+
+    <div class="val-box a4">
+      <div class="val-title">📋 O que está no seu certificado</div>
+      <div class="val-item">
+        <span class="vi">📊</span>
+        <div class="vt">
+          <strong>Pontuação completa e detalhada por categoria</strong>
+          <span>Veja como você se saiu em cada uma das 7 dimensões: foco, organização, concentração, procrastinação, impulsividade, hiperfoco e inquietação.</span>
+        </div>
+      </div>
+      <div class="val-item">
+        <span class="vi">⏱️</span>
+        <div class="vt">
+          <strong>Tempo de resposta médio por pergunta</strong>
+          <span>Seu tempo de reflexão em cada questão é registrado e faz parte da análise do seu perfil comportamental.</span>
+        </div>
+      </div>
+      <div class="val-item">
+        <span class="vi">🔍</span>
+        <div class="vt">
+          <strong>Análise do seu padrão comportamental</strong>
+          <span>O certificado revela o padrão específico identificado no seu perfil e o que ele indica sobre seu funcionamento mental.</span>
+        </div>
+      </div>
+      <div class="val-item">
+        <span class="vi">💡</span>
+        <div class="vt">
+          <strong>Dicas e plano de melhoria personalizado</strong>
+          <span>Baseado nas suas respostas, você recebe orientações específicas para as áreas onde seu índice foi mais elevado.</span>
+        </div>
+      </div>
+      <div class="val-item">
+        <span class="vi">🏅</span>
+        <div class="vt">
+          <strong>Certificado PDF com seu nome — 2 páginas</strong>
+          <span>Documento visual premium em formato paisagem, com nome completo, resultado e data. Pronto para baixar e compartilhar.</span>
+        </div>
+      </div>
+      <div class="val-item">
+        <span class="vi">📱</span>
+        <div class="vt">
+          <strong>Compartilhe com amigos e família</strong>
+          <span>A maioria das pessoas que vê o certificado quer fazer o teste também. Ótimo para Stories!</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="depo-row a5">
+      <div class="depo">
+        <div class="depo-stars">★★★★★</div>
+        <p class="depo-txt">"Nunca entendi por que não conseguia me organizar. O certificado explicou tudo de um jeito que fez total sentido."</p>
+        <div class="depo-name">— Camila R., 27 anos</div>
+      </div>
+      <div class="depo">
+        <div class="depo-stars">★★★★★</div>
+        <p class="depo-txt">"Por R$ 5,47 achei que seria algo básico. Fiquei impressionado com o nível de detalhe do relatório."</p>
+        <div class="depo-name">— Lucas M., 34 anos</div>
+      </div>
+    </div>
+
+    <div class="garantia-box a6">
+      <span class="g-icon">🛡️</span>
+      <div class="g-txt">
+        <strong>Entrega imediata garantida</strong>
+        <span>Após o pagamento, você é redirecionado automaticamente para preencher seus dados e gerar o certificado na hora. Produto 100% digital.</span>
+      </div>
+    </div>
+
+    <button class="btn-cta2 a7" onclick="pagar()">
+      🎓 EMITIR MEU CERTIFICADO AGORA — R$ 5,47
+      <span class="cta-sub">Acesso imediato · Entrega na hora · Não perde essa</span>
+    </button>
+
+    <p class="disc">
+      Após o pagamento na Kiwify, você será redirecionado automaticamente para gerar seu certificado PDF personalizado.<br><br>
+      ⚠️ Este questionário tem caráter informativo e educacional. Não substitui avaliação médica ou psicológica profissional.
+    </p>`;
+}
+
+function pagar() {
+  // Marca que o pagamento foi iniciado
+  const raw = localStorage.getItem('tdah_quiz');
+  if (raw) {
+    const d = JSON.parse(raw);
+    d.pagamentoIniciado = true;
+    localStorage.setItem('tdah_quiz', JSON.stringify(d));
+  }
+  // Redireciona para o checkout da Kiwify
+  window.location.href = KIWIFY_URL;
+}
+
+// Se voltou da Kiwify com ?cert=1 na URL → vai direto para o certificado
+window.addEventListener('load', () => {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('cert') === '1') {
+    window.location.href = URL_CERT;
+  }
+});
+</script>
+</body>
+</html>
